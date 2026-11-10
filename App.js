@@ -1,5 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { BrowserRouter, Switch, Route } from 'react-router-dom';
 import EmployeeForm from './EmployeeForm';
+import EmployeeList from './EmployeeList';
+import EmployeeDetail from './EmployeeDetail';
 
 function App() {
   // start from whatever is already saved in local storage, if anything
@@ -8,9 +11,10 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
-  // add a new employee to the employees array
+  // add a new employee to the employees array, assigning it a unique id
   const addEmployee = (employee) => {
-    setEmployees([...employees, employee]);
+    const employeeWithId = { ...employee, EmployeeId: Date.now() };
+    setEmployees([...employees, employeeWithId]);
   };
 
   // save the employees array to local storage
@@ -19,19 +23,20 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <EmployeeForm onSubmit={addEmployee} />
-
-      <ul>
-        {employees.map((employee, index) => (
-          <li key={index}>
-            {employee.name} — {employee.title}, {employee.department} ({employee.email})
-          </li>
-        ))}
-      </ul>
-
-      <button onClick={saveData}>Save Data</button>
-    </div>
+    <BrowserRouter>
+      <div className="App">
+        <Switch>
+          <Route path="/employees/:id">
+            <EmployeeDetail employees={employees} />
+          </Route>
+          <Route exact path="/">
+            <EmployeeForm onSubmit={addEmployee} />
+            <EmployeeList employees={employees} />
+            <button onClick={saveData}>Save Data</button>
+          </Route>
+        </Switch>
+      </div>
+    </BrowserRouter>
   );
 }
 
