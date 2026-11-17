@@ -1,17 +1,16 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import './EmployeeForm.css';
 
-function EmployeeDetail(props) {
-
+function EmployeeDetail() {
   const { id } = useParams();
+  const employees = useSelector((state) => state.employees);
 
-
-  const employee = props.employees.find(
+  const employee = employees.find(
     (employee) => employee.EmployeeId === parseInt(id, 10)
   );
-  const { EmployeeId, name, email, title, department } = employee || {}; // fallback if employee is undefined
-
+  const { EmployeeId, name, email, title, department } = employee || {};
 
   return (
     <div className="employee-detail">
